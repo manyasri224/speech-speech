@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Speech Translation System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎙️ AI-Powered Speech Translation</h1>
+            <p>Real-time multilingual speech translation for OTT content</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('live')">Live Audio</button>
+            <button class="tab-btn" onclick="switchTab('audio')">Audio File</button>
+            <button class="tab-btn" onclick="switchTab('video')">Video File</button>
+        </div>
+
+        <!-- Live Audio Translation -->
+        <div id="live-tab" class="tab-content active">
+            <div class="card">
+                <h2>Real-Time Speech Translation</h2>
+                <div class="form-group">
+                    <label>Source Language</label>
+                    <select id="live-source-lang">
+                        <option value="en">English</option>
+                        <option value="hi">Hindi</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Target Language</label>
+                    <select id="live-target-lang">
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="it">Italian</option>
+                        <option value="pt">Portuguese</option>
+                        <option value="ja">Japanese</option>
+                        <option value="ko">Korean</option>
+                        <option value="zh">Chinese</option>
+                        <option value="ar">Arabic</option>
+                        <option value="ru">Russian</option>
+                        <option value="bn">Bengali</option>
+                        <option value="ta">Tamil</option>
+                        <option value="hi">Hindi</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+                <button id="start-recording" class="btn btn-primary">🎤 Start Recording</button>
+                <button id="stop-recording" class="btn btn-secondary" disabled>⏹️ Stop Recording</button>
+                
+                <div id="live-status" class="status-box">
+                    <p>Ready to start recording...</p>
+                </div>
+                
+                <div id="live-results" class="results-box" style="display:none;">
+                    <h3>Translation Results</h3>
+                    <div class="result-item">
+                        <strong>Original Text:</strong>
+                        <p id="original-text"></p>
+                    </div>
+                    <div class="result-item">
+                        <strong>Translated Text:</strong>
+                        <p id="translated-text"></p>
+                    </div>
+                    <audio id="translated-audio" controls></audio>
+                </div>
+            </div>
+        </div>
+
+        <!-- Audio File Translation -->
+        <div id="audio-tab" class="tab-content">
+            <div class="card">
+                <h2>Audio File Translation</h2>
+                <div class="form-group">
+                    <label>Upload Audio File</label>
+                    <input type="file" id="audio-file" accept="audio/*">
+                </div>
+                <div class="form-group">
+                    <label>Source Language</label>
+                    <select id="audio-source-lang">
+                        <option value="en">English</option>
+                        <option value="hi">Hindi</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Target Language</label>
+                    <select id="audio-target-lang">
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="it">Italian</option>
+                        <option value="pt">Portuguese</option>
+                        <option value="ja">Japanese</option>
+                        <option value="ko">Korean</option>
+                        <option value="zh">Chinese</option>
+                        <option value="ar">Arabic</option>
+                        <option value="ru">Russian</option>
+                        <option value="bn">Bengali</option>
+                        <option value="ta">Tamil</option>
+                        <option value="hi">Hindi</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+                <button id="translate-audio" class="btn btn-primary">🔄 Translate Audio</button>
+                
+                <div id="audio-progress" class="progress-bar" style="display:none;">
+                    <div class="progress-fill"></div>
+                </div>
+                
+                <div id="audio-results" class="results-box" style="display:none;">
+                    <h3>Translation Complete</h3>
+                    <div class="result-item">
+                        <strong>Translated Text:</strong>
+                        <p id="audio-translated-text"></p>
+                    </div>
+                    <audio id="audio-translated-audio" controls></audio>
+                    <button id="download-audio" class="btn btn-secondary">📥 Download Audio</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video File Translation -->
+        <div id="video-tab" class="tab-content">
+            <div class="card">
+                <h2>Video File Translation</h2>
+                <div class="form-group">
+                    <label>Upload Video File</label>
+                    <input type="file" id="video-file" accept="video/*">
+                </div>
+                <div class="form-group">
+                    <label>Source Language</label>
+                    <select id="video-source-lang">
+                        <option value="en">English</option>
+                        <option value="hi">Hindi</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Target Language</label>
+                    <select id="video-target-lang">
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="it">Italian</option>
+                        <option value="pt">Portuguese</option>
+                        <option value="ja">Japanese</option>
+                        <option value="ko">Korean</option>
+                        <option value="zh">Chinese</option>
+                        <option value="ar">Arabic</option>
+                        <option value="ru">Russian</option>
+                        <option value="bn">Bengali</option>
+                        <option value="ta">Tamil</option>
+                        <option value="hi">Hindi</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+                <button id="translate-video" class="btn btn-primary">🎬 Translate Video</button>
+                
+                <div id="video-progress" class="progress-bar" style="display:none;">
+                    <div class="progress-fill"></div>
+                    <p class="progress-text">Processing video... This may take a few minutes</p>
+                </div>
+                
+                <div id="video-results" class="results-box" style="display:none;">
+                    <h3>Video Translation Complete</h3>
+                    <div class="result-item">
+                        <strong>Translated Text:</strong>
+                        <p id="video-translated-text"></p>
+                    </div>
+                    <video id="video-preview" controls width="100%"></video>
+                    <button id="download-video" class="btn btn-secondary">📥 Download Video</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>VIDZAi Digital - Infosys Internship Project 2025</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
